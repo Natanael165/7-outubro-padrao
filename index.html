@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prova de Geometria - Ângulos, Polígonos e Áreas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            background-color: #f8f9fa;
+        }
+        .question-number {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .options {
+            margin-left: 20px;
+        }
+        .option {
+            margin-bottom: 5px;
+        }
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .btn-resolucao {
+            background-color: #3498db;
+            color: white;
+        }
+        .btn-definicoes {
+            background-color: #2ecc71;
+            color: white;
+        }
+        .btn-bizu {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .btn-desenhos {
+            background-color: #9b59b6;
+            color: white;
+        }
+        .btn-simulado {
+            background-color: #f39c12;
+            color: white;
+        }
+        .btn-autismo {
+            background-color: #16a085;
+            color: white;
+        }
+        .content-panel {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+        }
+        .active {
+            display: block;
+        }
+        .image-container {
+            text-align: center;
+            margin: 15px 0;
+        }
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .bizu-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #fff;
+            border-radius: 4px;
+            border-left: 4px solid #e74c3c;
+        }
+        .definition-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #fff;
+            border-radius: 4px;
+            border-left: 4px solid #2ecc71;
+        }
+        .simulado-option {
+            margin-bottom: 10px;
+        }
+        .simulado-question {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-left: 4px solid #f39c12;
+            background-color: #fef9e7;
+        }
+        .answer-input {
+            margin-top: 10px;
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .check-button {
+            background-color: #2ecc71;
+            color: white;
+            margin-top: 10px;
+        }
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .correct {
+            color: #2ecc71;
+        }
+        .incorrect {
+            color: #e74c3c;
+        }
+        
+        /* Estilos específicos para o painel autismo */
+        .autismo-item {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #e8f6f3;
+            border-radius: 8px;
+            border: 2px solid #16a085;
+        }
+        .autismo-title {
+            color: #16a085;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .autismo-step {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        .autismo-step:before {
+            content: "➡";
+            position: absolute;
+            left: 0;
+            color: #16a085;
+        }
+        .autismo-example {
+            background-color: #d1f2eb;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 3px solid #16a085;
+        }
+        .autismo-visual {
+            text-align: center;
+            margin: 15px 0;
+            padding: 10px;
+            background-color: white;
+            border-radius: 5px;
+        }
+        .autismo-tip {
+            background-color: #abebd6;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        .autismo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .autismo-table th, .autismo-table td {
+            border: 1px solid #16a085;
+            padding: 8px;
+            text-align: center;
+        }
+        .autismo-table th {
+            background-color: #a3e4d7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prova de Geometria - Ângulos, Polígonos e Áreas</h1>
+        
+        <div class="button-container">
+            <button class="btn-resolucao" onclick="togglePanel('resolucao')">Resolução Passo a Passo</button>
+            <button class="btn-definicoes" onclick="togglePanel('definicoes')">Definições dos Tópicos</button>
+            <button class="btn-bizu" onclick="togglePanel('bizu')">Bizu dos Tópicos</button>
+            <button class="btn-desenhos" onclick="togglePanel('desenhos')">Desenhos e Imagens</button>
+            <button class="btn-simulado" onclick="togglePanel('simulado')">Simulado Interativo</button>
+            <button class="btn-autismo" onclick="togglePanel('autismo')">Explicação para Autistas</button>
+        </div>
+        
+        <!-- Painel de Resolução Passo a Passo -->
+        <div id="resolucao" class="content-panel">
+            <h2>Resolução Passo a Passo</h2>
+            
+            <div class="question">
+                <div class="question-number">Questão 1 - Resolução:</div>
+                <p>Para verificar se três medidas formam um triângulo, aplicamos a desigualdade triangular:</p>
+                <p>a + b > c, a + c > b, b + c > a</p>
+                <p>Para 5 cm, 7 cm e 10 cm:</p>
+                <p>5 + 7 = 12 > 10 ✓</p>
+                <p>5 + 10 = 15 > 7 ✓</p>
+                <p>7 + 10 = 17 > 5 ✓</p>
+                <p>Como todas as desigualdades são verdadeiras, as medidas formam um triângulo.</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 2 - Resolução:</div>
+                <p>Ângulo externo = 180° - ângulo interno</p>
+                <p>Ângulo interno = 120°</p>
+                <p>Ângulo externo = 180° - 120° = 60°</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 3 - Resolução:</div>
+                <p>Ângulos opostos pelo vértice são iguais.</p>
+                <p>Se um ângulo mede 75°, seu oposto pelo vértice também mede 75°.</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 4 - Resolução:</div>
+                <p>Dois ângulos são complementares quando sua soma é 90°.</p>
+                <p>Se um ângulo mede 35°, seu complemento é 90° - 35° = 55°.</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 5 - Resolução:</div>
+                <p>A soma dos ângulos internos de um triângulo é sempre 180°.</p>
+                <p>Se dois ângulos medem 45° e 60°, o terceiro ângulo é:</p>
+                <p>180° - (45° + 60°) = 180° - 105° = 75°</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 6 - Resolução:</div>
+                <p>Para um polígono regular de n lados, cada ângulo interno mede:</p>
+                <p>(n-2) × 180° / n</p>
+                <p>Para um hexágono (n=6):</p>
+                <p>(6-2) × 180° / 6 = 4 × 180° / 6 = 720° / 6 = 120°</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 7 - Resolução:</div>
+                <p>Um polígono pode pavimentar o plano se a soma dos ângulos internos em torno de um ponto for 360°.</p>
+                <p>Para um triângulo equilátero (ângulo interno = 60°):</p>
+                <p>360° / 60° = 6 triângulos</p>
+                <p>Para um quadrado (ângulo interno = 90°):</p>
+                <p>360° / 90° = 4 quadrados</p>
+                <p>Para um hexágono regular (ângulo interno = 120°):</p>
+                <p>360° / 120° = 3 hexágonos</p>
+                <p>Portanto, todos podem pavimentar o plano.</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 8 - Resolução:</div>
+                <p>A soma dos ângulos internos de um quadrilátero é 360°.</p>
+                <p>Se três ângulos medem 80°, 100° e 90°, o quarto ângulo é:</p>
+                <p>360° - (80° + 100° + 90°) = 360° - 270° = 90°</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 9 - Resolução:</div>
+                <p>Área do triângulo = (base × altura) / 2</p>
+                <p>Área = (8 cm × 5 cm) / 2 = 40 cm² / 2 = 20 cm²</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 10 - Resolução:</div>
+                <p>Para calcular a área de um polígono irregular, podemos decompô-lo em figuras conhecidas.</p>
+                <p>Neste caso, podemos dividir em um retângulo e um triângulo:</p>
+                <p>Área do retângulo = 6 m × 4 m = 24 m²</p>
+                <p>Área do triângulo = (4 m × 3 m) / 2 = 12 m² / 2 = 6 m²</p>
+                <p>Área total = 24 m² + 6 m² = 30 m²</p>
+            </div>
+        </div>
+        
+        <!-- Painel de Definições -->
+        <div id="definicoes" class="content-panel">
+            <h2>Definições dos Tópicos</h2>
+            
+            <div class="definition-item">
+                <h3>Condição de existência de triângulos</h3>
+                <p>Para que três segmentos formem um triângulo, a soma dos comprimentos de quaisquer dois lados deve ser maior que o comprimento do terceiro lado (Desigualdade Triangular).</p>
+            </div>
+            
+            <div class="definition-item">
+                <h3>Relação entre ângulos internos e externos</h3>
+                <p>Em um polígono, um ângulo externo é formado pelo prolongamento de um lado. A soma de um ângulo interno com seu respectivo ângulo externo é sempre 180°.</p>
+            </div>
+            
+            <div class="definition-item">
+                <h3>Ângulos opostos pelo vértice</h3>
+                <p>Dois ângulos são opostos pelo vértice quando os lados de um são os prolongamentos dos lados do outro. Ângulos opostos pelo vértice são sempre iguais.</p>
+            </div>
+            
+            <div class="definition-item">
+                <h3>Ângulos complementares e suplementares</h3>
+                <p>Ângulos complementares são dois ângulos cuja soma é 90°. Ângulos suplementares são dois ângulos cuja soma é 180°.</p>
+            </div>
+            
+            <div class="definition-item">
+                <h3>Soma dos ângulos internos de um triângulo</h3>
+                <p>A soma das medidas dos ângulos internos de qualquer triângulo é sempre 180°.</p>
+            </div>
+            
+            <div class="definition-item">
+                <h3>Ângulos internos de polígonos regulares e pavimentação</h3>
+                <p>Em um polígono regular de n lados, cada ângulo interno mede (n-2) × 180° / n. Um polígono pode pavimentar o plano se a soma dos ângulos internos em torno de um ponto for 360°.</p>
+            </div>
+            
+            <div class="definition-item">
+                <h3>Ângulos internos e externos de quadriláteros</h3>
+                <p>A soma dos ângulos internos de qualquer quadrilátero é 360°. A soma dos ângulos externos de qualquer polígono convexo é sempre 360°.</p>
+            </div>
+            
+            <div class="definition-item">
+                <h3>Decomposição de polígonos</h3>
+                <p>Qualquer polígono pode ser decomposto em triângulos traçando diagonais a partir de um vértice. O número de triângulos formados é n-2, onde n é o número de lados do polígono.</p>
+            </div>
+            
+            <div class="definition-item">
+                <h3>Área de figuras planas</h3>
+                <p>Triângulo: A = (base × altura) / 2</p>
+                <p>Paralelogramo: A = base × altura</p>
+                <p>Trapézio: A = (base maior + base menor) × altura / 2</p>
+            </div>
+            
+            <div class="definition-item">
+                <h3>Resolução de problemas com polígonos</h3>
+                <p>Para resolver problemas envolvendo polígonos, podemos usar decomposição em figuras mais simples, cálculo de áreas e propriedades dos ângulos.</p>
+            </div>
+        </div>
+        
+        <!-- Painel de Bizus -->
+        <div id="bizu" class="content-panel">
+            <h2>Bizu dos Tópicos</h2>
+            
+            <div class="bizu-item">
+                <h3>Condição de triângulos</h3>
+                <p>Lembre-se: "A soma de dois lados sempre maior que o terceiro"</p>
+            </div>
+            
+            <div class="bizu-item">
+                <h3>Ângulos internos e externos</h3>
+                <p>Interno + Externo = 180° (são suplementares)</p>
+            </div>
+            
+            <div class="bizu-item">
+                <h3>Ângulos opostos pelo vértice</h3>
+                <p>São sempre iguais! Se você sabe um, sabe o outro.</p>
+            </div>
+            
+            <div class="bizu-item">
+                <h3>Complementares e Suplementares</h3>
+                <p>Complementares: 90° | Suplementares: 180°</p>
+            </div>
+            
+            <div class="bizu-item">
+                <h3>Soma dos ângulos do triângulo</h3>
+                <p>Sempre 180°! Não importa o tipo de triângulo.</p>
+            </div>
+            
+            <div class="bizu-item">
+                <h3>Ângulos de polígonos regulares</h3>
+                <p>Interno = (n-2) × 180° / n | Externo = 360° / n</p>
+            </div>
+            
+            <div class="bizu-item">
+                <h3>Pavimentação do plano</h3>
+                <p>Funciona se 360° dividido pelo ângulo interno der um número inteiro.</p>
+            </div>
+            
+            <div class="bizu-item">
+                <h3>Quadriláteros</h3>
+                <p>Soma dos ângulos internos = 360° | Soma dos ângulos externos = 360°</p>
+            </div>
+            
+            <div class="bizu-item">
+                <h3>Decomposição de polígonos</h3>
+                <p>Número de triângulos = n - 2 (onde n é o número de lados)</p>
+            </div>
+            
+            <div class="bizu-item">
+                <h3>Áreas</h3>
+                <p>Triângulo: metade do produto da base pela altura</p>
+                <p>Paralelogramo: base × altura</p>
+                <p>Trapézio: média das bases × altura</p>
+            </div>
+        </div>
+        
+        <!-- Painel de Desenhos e Imagens -->
+        <div id="desenhos" class="content-panel">
+            <h2>Desenhos e Imagens Explicativos</h2>
+            
+            <div class="image-container">
+                <h3>Condição de existência de triângulos</h3>
+                <p>Para três segmentos formarem um triângulo, a soma de quaisquer dois deve ser maior que o terceiro:</p>
+                <div style="text-align: center; margin: 15px 0;">
+                    <div style="display: inline-block; text-align: left;">
+                        <p>a + b > c</p>
+                        <p>a + c > b</p>
+                        <p>b + c > a</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="image-container">
+                <h3>Ângulos internos e externos</h3>
+                <p>Ângulo interno + ângulo externo = 180°</p>
+                <div style="text-align: center;">
+                    <svg width="200" height="150" style="border: 1px solid #ccc;">
+                        <line x1="50" y1="100" x2="150" y2="100" stroke="black" stroke-width="2"/>
+                        <line x1="150" y1="100" x2="100" y2="50" stroke="black" stroke-width="2"/>
+                        <line x1="100" y1="50" x2="50" y2="100" stroke="black" stroke-width="2"/>
+                        <line x1="150" y1="100" x2="180" y2="70" stroke="red" stroke-width="2" stroke-dasharray="5,5"/>
+                        <text x="85" y="80" fill="blue">Ângulo interno</text>
+                        <text x="160" y="85" fill="red">Ângulo externo</text>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="image-container">
+                <h3>Ângulos opostos pelo vértice</h3>
+                <p>São iguais:</p>
+                <div style="text-align: center;">
+                    <svg width="200" height="150" style="border: 1px solid #ccc;">
+                        <line x1="50" y1="50" x2="150" y2="100" stroke="black" stroke-width="2"/>
+                        <line x1="50" y1="100" x2="150" y2="50" stroke="black" stroke-width="2"/>
+                        <text x="80" y="60" fill="blue">α</text>
+                        <text x="120" y="90" fill="blue">α</text>
+                        <text x="120" y="60" fill="red">β</text>
+                        <text x="80" y="90" fill="red">β</text>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="image-container">
+                <h3>Ângulos complementares e suplementares</h3>
+                <div style="text-align: center;">
+                    <div style="display: inline-block; margin: 0 20px;">
+                        <p>Complementares: soma = 90°</p>
+                        <svg width="150" height="150" style="border: 1px solid #ccc;">
+                            <line x1="75" y1="75" x2="150" y2="75" stroke="black" stroke-width="2"/>
+                            <line x1="75" y1="75" x2="75" y2="150" stroke="black" stroke-width="2"/>
+                            <text x="100" y="100" fill="blue">α</text>
+                            <text x="70" y="120" fill="red">β</text>
+                            <text x="130" y="100">α + β = 90°</text>
+                        </svg>
+                    </div>
+                    <div style="display: inline-block; margin: 0 20px;">
+                        <p>Suplementares: soma = 180°</p>
+                        <svg width="150" height="150" style="border: 1px solid #ccc;">
+                            <line x1="50" y1="75" x2="150" y2="75" stroke="black" stroke-width="2"/>
+                            <line x1="100" y1="75" x2="100" y2="150" stroke="black" stroke-width="2"/>
+                            <text x="80" y="100" fill="blue">α</text>
+                            <text x="120" y="100" fill="red">β</text>
+                            <text x="100" y="130">α + β = 180°</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="image-container">
+                <h3>Soma dos ângulos internos de um triângulo = 180°</h3>
+                <div style="text-align: center;">
+                    <svg width="200" height="150" style="border: 1px solid #ccc;">
+                        <line x1="50" y1="100" x2="150" y2="100" stroke="black" stroke-width="2"/>
+                        <line x1="150" y1="100" x2="100" y2="50" stroke="black" stroke-width="2"/>
+                        <line x1="100" y1="50" x2="50" y2="100" stroke="black" stroke-width="2"/>
+                        <text x="70" y="80" fill="blue">A</text>
+                        <text x="125" y="80" fill="red">B</text>
+                        <text x="100" y="40" fill="green">C</text>
+                        <text x="80" y="120">A + B + C = 180°</text>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="image-container">
+                <h3>Pavimentação do plano com polígonos regulares</h3>
+                <p>Exemplos de polígonos que pavimentam o plano:</p>
+                <div style="text-align: center;">
+                    <div style="display: inline-block; margin: 0 10px;">
+                        <p>Triângulos equiláteros</p>
+                        <svg width="120" height="100" style="border: 1px solid #ccc;">
+                            <!-- Representação simplificada de triângulos -->
+                            <polygon points="30,10 60,50 0,50" fill="lightblue" stroke="black"/>
+                            <polygon points="60,50 90,10 30,10" fill="lightgreen" stroke="black"/>
+                            <polygon points="60,50 90,90 30,90" fill="lightyellow" stroke="black"/>
+                            <polygon points="30,90 0,50 30,10" fill="lightcoral" stroke="black"/>
+                        </svg>
+                    </div>
+                    <div style="display: inline-block; margin: 0 10px;">
+                        <p>Quadrados</p>
+                        <svg width="120" height="100" style="border: 1px solid #ccc;">
+                            <rect x="10" y="10" width="40" height="40" fill="lightblue" stroke="black"/>
+                            <rect x="50" y="10" width="40" height="40" fill="lightgreen" stroke="black"/>
+                            <rect x="10" y="50" width="40" height="40" fill="lightyellow" stroke="black"/>
+                            <rect x="50" y="50" width="40" height="40" fill="lightcoral" stroke="black"/>
+                        </svg>
+                    </div>
+                    <div style="display: inline-block; margin: 0 10px;">
+                        <p>Hexágonos</p>
+                        <svg width="120" height="100" style="border: 1px solid #ccc;">
+                            <!-- Representação simplificada de hexágonos -->
+                            <polygon points="40,20 60,20 70,40 60,60 40,60 30,40" fill="lightblue" stroke="black"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Painel de Simulado -->
+        <div id="simulado" class="content-panel">
+            <h2>Simulado Interativo</h2>
+            <p>Resolva as questões abaixo. Você pode alterar os valores para praticar!</p>
+            
+            <div class="simulado-question">
+                <div class="question-number">Questão 1:</div>
+                <p>Verifique se os segmentos com medidas <input type="number" id="q1a" value="5" min="1" style="width: 50px;"> cm, 
+                <input type="number" id="q1b" value="7" min="1" style="width: 50px;"> cm e 
+                <input type="number" id="q1c" value="10" min="1" style="width: 50px;"> cm formam um triângulo.</p>
+                <button class="check-button" onclick="checkAnswer(1)">Verificar Resposta</button>
+                <div id="result1" class="result"></div>
+            </div>
+            
+            <div class="simulado-question">
+                <div class="question-number">Questão 2:</div>
+                <p>Se um ângulo interno de um polígono mede <input type="number" id="q2" value="120" min="1" max="179" style="width: 50px;">°, 
+                qual é a medida do seu ângulo externo?</p>
+                <button class="check-button" onclick="checkAnswer(2)">Verificar Resposta</button>
+                <div id="result2" class="result"></div>
+            </div>
+            
+            <div class="simulado-question">
+                <div class="question-number">Questão 3:</div>
+                <p>Dois ângulos opostos pelo vértice. Se um deles mede <input type="number" id="q3" value="75" min="1" max="179" style="width: 50px;">°, 
+                qual é a medida do outro?</p>
+                <button class="check-button" onclick="checkAnswer(3)">Verificar Resposta</button>
+                <div id="result3" class="result"></div>
+            </div>
+            
+            <div class="simulado-question">
+                <div class="question-number">Questão 4:</div>
+                <p>Qual é o complemento de um ângulo de <input type="number" id="q4" value="35" min="1" max="89" style="width: 50px;">°?</p>
+                <button class="check-button" onclick="checkAnswer(4)">Verificar Resposta</button>
+                <div id="result4" class="result"></div>
+            </div>
+            
+            <div class="simulado-question">
+                <div class="question-number">Questão 5:</div>
+                <p>Em um triângulo, dois ângulos medem <input type="number" id="q5a" value="45" min="1" max="178" style="width: 50px;">° e 
+                <input type="number" id="q5b" value="60" min="1" max="178" style="width: 50px;">°. Qual é a medida do terceiro ângulo?</p>
+                <button class="check-button" onclick="checkAnswer(5)">Verificar Resposta</button>
+                <div id="result5" class="result"></div>
+            </div>
+            
+            <div class="simulado-question">
+                <div class="question-number">Questão 6:</div>
+                <p>Qual é a medida de cada ângulo interno de um hexágono regular? (n = <input type="number" id="q6" value="6" min="3" style="width: 50px;">)</p>
+                <button class="check-button" onclick="checkAnswer(6)">Verificar Resposta</button>
+                <div id="result6" class="result"></div>
+            </div>
+            
+            <div class="simulado-question">
+                <div class="question-number">Questão 7:</div>
+                <p>Verifique se um polígono regular com <input type="number" id="q7" value="5" min="3" style="width: 50px;"> lados pode pavimentar o plano.</p>
+                <button class="check-button" onclick="checkAnswer(7)">Verificar Resposta</button>
+                <div id="result7" class="result"></div>
+            </div>
+            
+            <div class="simulado-question">
+                <div class="question-number">Questão 8:</div>
+                <p>Em um quadrilátero, três ângulos medem <input type="number" id="q8a" value="80" min="1" max="359" style="width: 50px;">°, 
+                <input type="number" id="q8b" value="100" min="1" max="359" style="width: 50px;">° e 
+                <input type="number" id="q8c" value="90" min="1" max="359" style="width: 50px;">°. Qual é a medida do quarto ângulo?</p>
+                <button class="check-button" onclick="checkAnswer(8)">Verificar Resposta</button>
+                <div id="result8" class="result"></div>
+            </div>
+            
+            <div class="simulado-question">
+                <div class="question-number">Questão 9:</div>
+                <p>Calcule a área de um triângulo com base = <input type="number" id="q9a" value="8" min="1" style="width: 50px;"> cm e 
+                altura = <input type="number" id="q9b" value="5" min="1" style="width: 50px;"> cm.</p>
+                <button class="check-button" onclick="checkAnswer(9)">Verificar Resposta</button>
+                <div id="result9" class="result"></div>
+            </div>
+            
+            <div class="simulado-question">
+                <div class="question-number">Questão 10:</div>
+                <p>Calcule a área de um polígono irregular que pode ser decomposto em um retângulo de 
+                <input type="number" id="q10a" value="6" min="1" style="width: 50px;"> m × 
+                <input type="number" id="q10b" value="4" min="1" style="width: 50px;"> m e um triângulo com base = 
+                <input type="number" id="q10c" value="4" min="1" style="width: 50px;"> m e altura = 
+                <input type="number" id="q10d" value="3" min="1" style="width: 50px;"> m.</p>
+                <button class="check-button" onclick="checkAnswer(10)">Verificar Resposta</button>
+                <div id="result10" class="result"></div>
+            </div>
+        </div>
+        
+        <!-- Painel de Explicação para Autistas -->
+        <div id="autismo" class="content-panel">
+            <h2>Explicação Passo a Passo para Jovens Autistas</h2>
+            <p style="text-align: center; font-style: italic; color: #16a085;">
+                Estas explicações foram preparadas com linguagem clara, passo a passo e exemplos visuais para facilitar o entendimento.
+            </p>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">1. Condição de existência de triângulos</div>
+                <div class="autismo-step">Pense em três palitos de diferentes tamanhos.</div>
+                <div class="autismo-step">Tente juntar as pontas para formar um triângulo.</div>
+                <div class="autismo-step">Se os palitos forem muito diferentes, não vai fechar o triângulo.</div>
+                <div class="autismo-step">Regra: O palito maior deve ser menor que a soma dos outros dois.</div>
+                
+                <div class="autismo-example">
+                    <strong>Exemplo:</strong> Palitos de 5cm, 7cm e 10cm<br>
+                    Palito maior = 10cm<br>
+                    Soma dos outros = 5 + 7 = 12cm<br>
+                    10cm é menor que 12cm? SIM! → Forma triângulo
+                </div>
+                
+                <div class="autismo-visual">
+                    <svg width="250" height="150" style="border: 1px solid #ccc; background: white;">
+                        <line x1="50" y1="100" x2="150" y2="100" stroke="brown" stroke-width="8"/>
+                        <line x1="150" y1="100" x2="100" y2="50" stroke="green" stroke-width="8"/>
+                        <line x1="100" y1="50" x2="50" y2="100" stroke="blue" stroke-width="8"/>
+                        <text x="100" y="40" fill="black" font-size="12">5cm</text>
+                        <text x="160" y="75" fill="black" font-size="12">7cm</text>
+                        <text x="75" y="115" fill="black" font-size="12">10cm</text>
+                    </svg>
+                </div>
+                
+                <div class="autismo-tip">
+                    💡 Dica: Sempre verifique os três pares de lados para ter certeza!
+                </div>
+            </div>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">2. Ângulos internos e externos</div>
+                <div class="autismo-step">Ângulo interno: está DENTRO da figura.</div>
+                <div class="autismo-step">Ângulo externo: está FORA da figura, quando prolongamos um lado.</div>
+                <div class="autismo-step">Eles sempre somam 180° (formam uma linha reta).</div>
+                
+                <div class="autismo-example">
+                    <strong>Exemplo:</strong> Se o ângulo interno é 120°<br>
+                    Ângulo externo = 180° - 120° = 60°
+                </div>
+                
+                <div class="autismo-visual">
+                    <svg width="250" height="150" style="border: 1px solid #ccc; background: white;">
+                        <line x1="50" y1="100" x2="150" y2="100" stroke="black" stroke-width="2"/>
+                        <line x1="150" y1="100" x2="100" y2="50" stroke="black" stroke-width="2"/>
+                        <line x1="100" y1="50" x2="50" y2="100" stroke="black" stroke-width="2"/>
+                        <line x1="150" y1="100" x2="180" y2="70" stroke="red" stroke-width="2" stroke-dasharray="5,5"/>
+                        <text x="110" y="80" fill="blue" font-size="14">120°</text>
+                        <text x="160" y="85" fill="red" font-size="14">60°</text>
+                        <text x="140" y="60" fill="black" font-size="12">Interno + Externo</text>
+                        <text x="140" y="75" fill="black" font-size="12">= 180°</text>
+                    </svg>
+                </div>
+                
+                <div class="autismo-tip">
+                    💡 Dica: Imagine que está abrindo uma porta - o ângulo interno é quanto ela está aberta, o externo é o espaço que falta para fechar completamente.
+                </div>
+            </div>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">3. Ângulos opostos pelo vértice</div>
+                <div class="autismo-step">Quando duas linhas se cruzam, formam-se 4 ângulos.</div>
+                <div class="autismo-step">Os ângulos que ficam "de frente" um para o outro são iguais.</div>
+                <div class="autismo-step">Eles são como espelhos - têm a mesma medida.</div>
+                
+                <div class="autismo-example">
+                    <strong>Exemplo:</strong> Se um ângulo mede 75°<br>
+                    Seu oposto pelo vértice também mede 75°
+                </div>
+                
+                <div class="autismo-visual">
+                    <svg width="250" height="150" style="border: 1px solid #ccc; background: white;">
+                        <line x1="50" y1="50" x2="150" y2="100" stroke="black" stroke-width="2"/>
+                        <line x1="50" y1="100" x2="150" y2="50" stroke="black" stroke-width="2"/>
+                        <text x="80" y="60" fill="blue" font-size="14">75°</text>
+                        <text x="120" y="90" fill="blue" font-size="14">75°</text>
+                        <text x="120" y="60" fill="red" font-size="14">105°</text>
+                        <text x="80" y="90" fill="red" font-size="14">105°</text>
+                        <text x="100" y="120" fill="black" font-size="12">Ângulos iguais ficam opostos</text>
+                    </svg>
+                </div>
+                
+                <div class="autismo-tip">
+                    💡 Dica: Os ângulos que estão "se encarando" são sempre iguais!
+                </div>
+            </div>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">4. Ângulos complementares e suplementares</div>
+                <div class="autismo-step">Complementares: dois ângulos que juntos formam um ângulo reto (90°).</div>
+                <div class="autismo-step">Suplementares: dois ângulos que juntos formam uma linha reta (180°).</div>
+                
+                <div class="autismo-example">
+                    <strong>Exemplo complementar:</strong> Se um ângulo é 35°<br>
+                    Seu complemento é 90° - 35° = 55°<br><br>
+                    <strong>Exemplo suplementar:</strong> Se um ângulo é 120°<br>
+                    Seu suplemento é 180° - 120° = 60°
+                </div>
+                
+                <div class="autismo-visual">
+                    <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+                        <div>
+                            <p>Complementares (90°)</p>
+                            <svg width="120" height="120" style="border: 1px solid #ccc; background: white;">
+                                <line x1="60" y1="60" x2="120" y2="60" stroke="black" stroke-width="2"/>
+                                <line x1="60" y1="60" x2="60" y2="0" stroke="black" stroke-width="2"/>
+                                <text x="80" y="40" fill="blue" font-size="12">35°</text>
+                                <text x="40" y="40" fill="red" font-size="12">55°</text>
+                            </svg>
+                        </div>
+                        <div>
+                            <p>Suplementares (180°)</p>
+                            <svg width="180" height="80" style="border: 1px solid #ccc; background: white;">
+                                <line x1="30" y1="40" x2="150" y2="40" stroke="black" stroke-width="2"/>
+                                <line x1="90" y1="40" x2="90" y2="0" stroke="black" stroke-width="2"/>
+                                <text x="60" y="25" fill="blue" font-size="12">120°</text>
+                                <text x="110" y="25" fill="red" font-size="12">60°</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="autismo-tip">
+                    💡 Dica: Complementares completam um "L" (90°), suplementares completam uma linha reta (180°).
+                </div>
+            </div>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">5. Soma dos ângulos de um triângulo</div>
+                <div class="autismo-step">Em QUALQUER triângulo, os três ângulos internos sempre somam 180°.</div>
+                <div class="autismo-step">Não importa se o triângulo é grande, pequeno, reto ou inclinado.</div>
+                <div class="autismo-step">Se você conhece dois ângulos, o terceiro é 180° menos a soma dos dois.</div>
+                
+                <div class="autismo-example">
+                    <strong>Exemplo:</strong> Ângulos: 45° e 60°<br>
+                    Soma dos dois = 45° + 60° = 105°<br>
+                    Terceiro ângulo = 180° - 105° = 75°
+                </div>
+                
+                <div class="autismo-visual">
+                    <svg width="250" height="150" style="border: 1px solid #ccc; background: white;">
+                        <line x1="50" y1="100" x2="150" y2="100" stroke="black" stroke-width="2"/>
+                        <line x1="150" y1="100" x2="100" y2="50" stroke="black" stroke-width="2"/>
+                        <line x1="100" y1="50" x2="50" y2="100" stroke="black" stroke-width="2"/>
+                        <text x="70" y="80" fill="blue" font-size="14">45°</text>
+                        <text x="125" y="80" fill="red" font-size="14">60°</text>
+                        <text x="100" y="40" fill="green" font-size="14">75°</text>
+                        <text x="100" y="120" fill="black" font-size="12">45° + 60° + 75° = 180°</text>
+                    </svg>
+                </div>
+                
+                <div class="autismo-tip">
+                    💡 Dica: Se você "cortar" os três cantos de um triângulo e juntá-los, sempre formará uma meia-volta (180°).
+                </div>
+            </div>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">6. Ângulos internos de polígonos regulares</div>
+                <div class="autismo-step">Polígono regular: todos os lados e ângulos são iguais.</div>
+                <div class="autismo-step">Fórmula: Ângulo interno = (n-2) × 180° / n</div>
+                <div class="autismo-step">Onde n = número de lados</div>
+                
+                <div class="autismo-example">
+                    <strong>Exemplo:</strong> Hexágono (6 lados)<br>
+                    Ângulo interno = (6-2) × 180° / 6 = 4 × 180° / 6 = 720° / 6 = 120°
+                </div>
+                
+                <div class="autismo-visual">
+                    <svg width="250" height="150" style="border: 1px solid #ccc; background: white;">
+                        <polygon points="125,30 175,55 175,105 125,130 75,105 75,55" fill="none" stroke="black" stroke-width="2"/>
+                        <text x="125" y="45" fill="blue" font-size="14">120°</text>
+                        <text x="160" y="80" fill="blue" font-size="14">120°</text>
+                        <text x="160" y="110" fill="blue" font-size="14">120°</text>
+                        <text x="125" y="125" fill="blue" font-size="14">120°</text>
+                        <text x="90" y="110" fill="blue" font-size="14">120°</text>
+                        <text x="90" y="80" fill="blue" font-size="14">120°</text>
+                    </svg>
+                </div>
+                
+                <div class="autismo-tip">
+                    💡 Dica: Quanto mais lados, maior o ângulo interno. Triângulo: 60°, Quadrado: 90°, Pentágono: 108°, Hexágono: 120°.
+                </div>
+            </div>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">7. Pavimentação do plano com polígonos</div>
+                <div class="autismo-step">Pavimentar: encaixar figuras sem deixar espaços vazios.</div>
+                <div class="autismo-step">Regra: A soma dos ângulos no ponto de encontro deve ser 360°.</div>
+                <div class="autismo-step">Para um polígono regular: 360° / ângulo interno = número inteiro</div>
+                
+                <div class="autismo-example">
+                    <strong>Exemplo:</strong> Triângulo equilátero (60°)<br>
+                    360° / 60° = 6 triângulos<br><br>
+                    <strong>Exemplo:</strong> Quadrado (90°)<br>
+                    360° / 90° = 4 quadrados<br><br>
+                    <strong>Exemplo:</strong> Hexágono (120°)<br>
+                    360° / 120° = 3 hexágonos
+                </div>
+                
+                <div class="autismo-visual">
+                    <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+                        <div>
+                            <p>Triângulos</p>
+                            <svg width="120" height="100" style="border: 1px solid #ccc;">
+                                <polygon points="30,10 60,50 0,50" fill="lightblue" stroke="black"/>
+                                <polygon points="60,50 90,10 30,10" fill="lightgreen" stroke="black"/>
+                                <polygon points="60,50 90,90 30,90" fill="lightyellow" stroke="black"/>
+                                <polygon points="30,90 0,50 30,10" fill="lightcoral" stroke="black"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p>Quadrados</p>
+                            <svg width="120" height="100" style="border: 1px solid #ccc;">
+                                <rect x="10" y="10" width="40" height="40" fill="lightblue" stroke="black"/>
+                                <rect x="50" y="10" width="40" height="40" fill="lightgreen" stroke="black"/>
+                                <rect x="10" y="50" width="40" height="40" fill="lightyellow" stroke="black"/>
+                                <rect x="50" y="50" width="40" height="40" fill="lightcoral" stroke="black"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p>Hexágonos</p>
+                            <svg width="120" height="100" style="border: 1px solid #ccc;">
+                                <polygon points="40,20 60,20 70,40 60,60 40,60 30,40" fill="lightblue" stroke="black"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="autismo-tip">
+                    💡 Dica: Só triângulos, quadrados e hexágonos regulares pavimentam o plano sozinhos.
+                </div>
+            </div>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">8. Ângulos de quadriláteros</div>
+                <div class="autismo-step">Quadrilátero: figura com 4 lados.</div>
+                <div class="autismo-step">A soma dos ângulos internos é SEMPRE 360°.</div>
+                <div class="autismo-step">Se conhecemos 3 ângulos, o quarto é 360° menos a soma dos três.</div>
+                
+                <div class="autismo-example">
+                    <strong>Exemplo:</strong> Ângulos: 80°, 100° e 90°<br>
+                    Soma dos três = 80° + 100° + 90° = 270°<br>
+                    Quarto ângulo = 360° - 270° = 90°
+                </div>
+                
+                <div class="autismo-visual">
+                    <svg width="250" height="150" style="border: 1px solid #ccc; background: white;">
+                        <polygon points="50,50 150,50 130,100 30,100" fill="none" stroke="black" stroke-width="2"/>
+                        <text x="100" y="45" fill="blue" font-size="14">80°</text>
+                        <text x="140" y="70" fill="red" font-size="14">100°</text>
+                        <text x="90" y="95" fill="green" font-size="14">90°</text>
+                        <text x="40" y="70" fill="purple" font-size="14">90°</text>
+                        <text x="100" y="120" fill="black" font-size="12">80° + 100° + 90° + 90° = 360°</text>
+                    </svg>
+                </div>
+                
+                <div class="autismo-tip">
+                    💡 Dica: Todos os quadriláteros (quadrado, retângulo, trapézio, etc.) têm soma dos ângulos = 360°.
+                </div>
+            </div>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">9. Decomposição de polígonos</div>
+                <div class="autismo-step">Polígonos complexos podem ser divididos em figuras simples.</div>
+                <div class="autismo-step">Triângulos são as figuras mais simples.</div>
+                <div class="autismo-step">Número de triângulos = n - 2 (onde n = número de lados)</div>
+                
+                <div class="autismo-example">
+                    <strong>Exemplo:</strong> Pentágono (5 lados)<br>
+                    Número de triângulos = 5 - 2 = 3 triângulos
+                </div>
+                
+                <div class="autismo-visual">
+                    <svg width="250" height="150" style="border: 1px solid #ccc; background: white;">
+                        <polygon points="125,30 175,70 150,120 100,120 75,70" fill="none" stroke="black" stroke-width="2"/>
+                        <line x1="125" y1="30" x2="150" y2="120" stroke="red" stroke-width="1" stroke-dasharray="5,5"/>
+                        <line x1="125" y1="30" x2="100" y2="120" stroke="red" stroke-width="1" stroke-dasharray="5,5"/>
+                        <text x="140" y="50" fill="blue" font-size="12">Triângulo 1</text>
+                        <text x="160" y="100" fill="blue" font-size="12">Triângulo 2</text>
+                        <text x="110" y="100" fill="blue" font-size="12">Triângulo 3</text>
+                    </svg>
+                </div>
+                
+                <div class="autismo-tip">
+                    💡 Dica: Sempre podemos dividir polígonos em triângulos para facilitar os cálculos.
+                </div>
+            </div>
+            
+            <div class="autismo-item">
+                <div class="autismo-title">10. Cálculo de áreas</div>
+                <div class="autismo-step">Área: espaço que uma figura ocupa.</div>
+                <div class="autismo-step">Triângulo: (base × altura) ÷ 2</div>
+                <div class="autismo-step">Retângulo: base × altura</div>
+                <div class="autismo-step">Para figuras complexas: decompor e somar as áreas.</div>
+                
+                <div class="autismo-example">
+                    <strong>Exemplo triângulo:</strong> base = 8cm, altura = 5cm<br>
+                    Área = (8 × 5) ÷ 2 = 40 ÷ 2 = 20cm²<br><br>
+                    <strong>Exemplo figura complexa:</strong> Retângulo 6×4 + Triângulo base4 altura3<br>
+                    Área retângulo = 6 × 4 = 24m²<br>
+                    Área triângulo = (4 × 3) ÷ 2 = 12 ÷ 2 = 6m²<br>
+                    Área total = 24 + 6 = 30m²
+                </div>
+                
+                <div class="autismo-visual">
+                    <table class="autismo-table">
+                        <tr>
+                            <th>Figura</th>
+                            <th>Fórmula da Área</th>
+                        </tr>
+                        <tr>
+                            <td>Triângulo</td>
+                            <td>(base × altura) ÷ 2</td>
+                        </tr>
+                        <tr>
+                            <td>Retângulo</td>
+                            <td>base × altura</td>
+                        </tr>
+                        <tr>
+                            <td>Paralelogramo</td>
+                            <td>base × altura</td>
+                        </tr>
+                        <tr>
+                            <td>Trapézio</td>
+                            <td>(base maior + base menor) × altura ÷ 2</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="autismo-tip">
+                    💡 Dica: Sempre use as mesmas unidades de medida para base e altura!
+                </div>
+            </div>
+        </div>
+        
+        <!-- Prova Original -->
+        <div id="prova-original">
+            <h2>Prova - 10 Questões</h2>
+            
+            <div class="question">
+                <div class="question-number">Questão 1:</div>
+                <p>Verifique se os segmentos com medidas 5 cm, 7 cm e 10 cm formam um triângulo.</p>
+                <div class="options">
+                    <div class="option">A) Sim, formam um triângulo</div>
+                    <div class="option">B) Não formam um triângulo</div>
+                    <div class="option">C) Formam apenas um triângulo retângulo</div>
+                    <div class="option">D) Formam apenas um triângulo equilátero</div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 2:</div>
+                <p>Se um ângulo interno de um polígono mede 120°, qual é a medida do seu ângulo externo?</p>
+                <div class="options">
+                    <div class="option">A) 60°</div>
+                    <div class="option">B) 120°</div>
+                    <div class="option">C) 240°</div>
+                    <div class="option">D) 300°</div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 3:</div>
+                <p>Dois ângulos opostos pelo vértice. Se um deles mede 75°, qual é a medida do outro?</p>
+                <div class="options">
+                    <div class="option">A) 15°</div>
+                    <div class="option">B) 75°</div>
+                    <div class="option">C) 105°</div>
+                    <div class="option">D) 285°</div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 4:</div>
+                <p>Qual é o complemento de um ângulo de 35°?</p>
+                <div class="options">
+                    <div class="option">A) 35°</div>
+                    <div class="option">B) 55°</div>
+                    <div class="option">C) 145°</div>
+                    <div class="option">D) 325°</div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 5:</div>
+                <p>Em um triângulo, dois ângulos medem 45° e 60°. Qual é a medida do terceiro ângulo?</p>
+                <div class="options">
+                    <div class="option">A) 45°</div>
+                    <div class="option">B) 60°</div>
+                    <div class="option">C) 75°</div>
+                    <div class="option">D) 90°</div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 6:</div>
+                <p>Qual é a medida de cada ângulo interno de um hexágono regular?</p>
+                <div class="options">
+                    <div class="option">A) 60°</div>
+                    <div class="option">B) 90°</div>
+                    <div class="option">C) 120°</div>
+                    <div class="option">D) 135°</div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 7:</div>
+                <p>Quais dos seguintes polígonos regulares NÃO podem pavimentar o plano?</p>
+                <div class="options">
+                    <div class="option">A) Triângulo equilátero</div>
+                    <div class="option">B) Quadrado</div>
+                    <div class="option">C) Pentágono</div>
+                    <div class="option">D) Hexágono</div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 8:</div>
+                <p>Em um quadrilátero, três ângulos medem 80°, 100° e 90°. Qual é a medida do quarto ângulo?</p>
+                <div class="options">
+                    <div class="option">A) 80°</div>
+                    <div class="option">B) 90°</div>
+                    <div class="option">C) 100°</div>
+                    <div class="option">D) 110°</div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 9:</div>
+                <p>Calcule a área de um triângulo com base 8 cm e altura 5 cm.</p>
+                <div class="options">
+                    <div class="option">A) 13 cm²</div>
+                    <div class="option">B) 20 cm²</div>
+                    <div class="option">C) 30 cm²</div>
+                    <div class="option">D) 40 cm²</div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 10:</div>
+                <p>Um polígono irregular pode ser decomposto em um retângulo de 6 m × 4 m e um triângulo com base 4 m e altura 3 m. Qual é a área total do polígono?</p>
+                <div class="options">
+                    <div class="option">A) 24 m²</div>
+                    <div class="option">B) 30 m²</div>
+                    <div class="option">C) 36 m²</div>
+                    <div class="option">D) 42 m²</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Função para alternar entre os painéis
+        function togglePanel(panelId) {
+            // Esconde todos os painéis
+            const panels = document.querySelectorAll('.content-panel');
+            panels.forEach(panel => {
+                panel.classList.remove('active');
+            });
+            
+            // Mostra o painel selecionado
+            document.getElementById(panelId).classList.add('active');
+            
+            // Se for o simulado ou autismo, esconde a prova original
+            if(panelId === 'simulado' || panelId === 'autismo') {
+                document.getElementById('prova-original').style.display = 'none';
+            } else {
+                document.getElementById('prova-original').style.display = 'block';
+            }
+        }
+        
+        // Função para verificar respostas no simulado
+        function checkAnswer(questionNumber) {
+            let resultElement = document.getElementById('result' + questionNumber);
+            
+            switch(questionNumber) {
+                case 1:
+                    let a = parseInt(document.getElementById('q1a').value);
+                    let b = parseInt(document.getElementById('q1b').value);
+                    let c = parseInt(document.getElementById('q1c').value);
+                    
+                    if(a + b > c && a + c > b && b + c > a) {
+                        resultElement.innerHTML = 'Sim, formam um triângulo.';
+                        resultElement.className = 'result correct';
+                    } else {
+                        resultElement.innerHTML = 'Não formam um triângulo.';
+                        resultElement.className = 'result incorrect';
+                    }
+                    break;
+                    
+                case 2:
+                    let interno = parseInt(document.getElementById('q2').value);
+                    let externo = 180 - interno;
+                    resultElement.innerHTML = 'Ângulo externo = ' + externo + '°';
+                    resultElement.className = 'result correct';
+                    break;
+                    
+                case 3:
+                    let angulo = parseInt(document.getElementById('q3').value);
+                    resultElement.innerHTML = 'O ângulo oposto pelo vértice também mede ' + angulo + '°';
+                    resultElement.className = 'result correct';
+                    break;
+                    
+                case 4:
+                    let angulo4 = parseInt(document.getElementById('q4').value);
+                    let complemento = 90 - angulo4;
+                    resultElement.innerHTML = 'Complemento = ' + complemento + '°';
+                    resultElement.className = 'result correct';
+                    break;
+                    
+                case 5:
+                    let ang1 = parseInt(document.getElementById('q5a').value);
+                    let ang2 = parseInt(document.getElementById('q5b').value);
+                    let ang3 = 180 - (ang1 + ang2);
+                    resultElement.innerHTML = 'Terceiro ângulo = ' + ang3 + '°';
+                    resultElement.className = 'result correct';
+                    break;
+                    
+                case 6:
+                    let n = parseInt(document.getElementById('q6').value);
+                    let internoPoligono = (n - 2) * 180 / n;
+                    resultElement.innerHTML = 'Cada ângulo interno mede ' + internoPoligono.toFixed(1) + '°';
+                    resultElement.className = 'result correct';
+                    break;
+                    
+                case 7:
+                    let n7 = parseInt(document.getElementById('q7').value);
+                    let anguloInterno = (n7 - 2) * 180 / n7;
+                    let divisao = 360 / anguloInterno;
+                    
+                    if(Number.isInteger(divisao)) {
+                        resultElement.innerHTML = 'Sim, pode pavimentar o plano. São necessários ' + divisao + ' polígonos em cada vértice.';
+                        resultElement.className = 'result correct';
+                    } else {
+                        resultElement.innerHTML = 'Não pode pavimentar o plano.';
+                        resultElement.className = 'result incorrect';
+                    }
+                    break;
+                    
+                case 8:
+                    let ang8a = parseInt(document.getElementById('q8a').value);
+                    let ang8b = parseInt(document.getElementById('q8b').value);
+                    let ang8c = parseInt(document.getElementById('q8c').value);
+                    let ang8d = 360 - (ang8a + ang8b + ang8c);
+                    resultElement.innerHTML = 'Quarto ângulo = ' + ang8d + '°';
+                    resultElement.className = 'result correct';
+                    break;
+                    
+                case 9:
+                    let base = parseInt(document.getElementById('q9a').value);
+                    let altura = parseInt(document.getElementById('q9b').value);
+                    let area = (base * altura) / 2;
+                    resultElement.innerHTML = 'Área = ' + area + ' cm²';
+                    resultElement.className = 'result correct';
+                    break;
+                    
+                case 10:
+                    let retLargura = parseInt(document.getElementById('q10a').value);
+                    let retAltura = parseInt(document.getElementById('q10b').value);
+                    let triBase = parseInt(document.getElementById('q10c').value);
+                    let triAltura = parseInt(document.getElementById('q10d').value);
+                    
+                    let areaRet = retLargura * retAltura;
+                    let areaTri = (triBase * triAltura) / 2;
+                    let areaTotal = areaRet + areaTri;
+                    
+                    resultElement.innerHTML = 'Área total = ' + areaTotal + ' m²';
+                    resultElement.className = 'result correct';
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>
